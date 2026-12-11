@@ -72,6 +72,49 @@
         </div>
     </div>
 
+    <!-- Modal Checklist Oficial del Anteproyecto (Portal Estudiante) -->
+    <div id="anteproyecto-checklist-modal" class="fixed inset-0 bg-[#00205b]/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 fade-in border border-[#d1cfcf] my-8">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#d1cfcf]">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#dc4405]"></span>
+                    <h3 class="text-lg font-bold text-[#00205b]">Checklist Oficial de Validación del Anteproyecto</h3>
+                </div>
+                <button type="button" onclick="closeAnteproyectoChecklistModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+            </div>
+            <div class="space-y-3 text-xs text-slate-700 max-h-[65vh] overflow-y-auto pr-1">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-[#d1cfcf]">
+                    <p class="font-bold text-[#00205b]">1. Portada y Limpieza del Machote Oficial</p>
+                    <ul class="list-disc pl-4 mt-1 space-y-1">
+                        <li>Reemplazar todas las etiquetas guía (<code>&lt;NOMBRE DEL PROYECTO&gt;</code>, <code>&lt;Alumno&gt;</code>, <code>&lt;fecha&gt;</code>).</li>
+                        <li>Eliminar por completo los textos de instrucciones en cursiva del machote oficial.</li>
+                    </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-[#d1cfcf]">
+                    <p class="font-bold text-[#00205b]">2. Narrativa, Redacción y Elementos Visuales</p>
+                    <ul class="list-disc pl-4 mt-1 space-y-1">
+                        <li>Mantener la secuencia lógica en <strong>Descripción del proyecto</strong>: cliente/beneficiarios &rarr; problemática &rarr; justificación &rarr; solución propuesta (QUÉ, sin entrar en el CÓMO técnico).</li>
+                        <li>Verificar ortografía, concordancia y eliminar cualquier signo <code>?</code> en tablas o responsables.</li>
+                        <li>Incluir pie de figura numerado en cada ilustración o diagrama.</li>
+                    </ul>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-300">
+                    <p class="font-bold text-[#00205b]">3. Estimación de Horas y Cuadre de Requerimientos</p>
+                    <ul class="list-disc pl-4 mt-1 space-y-1">
+                        <li>La suma total del proyecto contabiliza <strong>únicamente</strong> las horas de los requerimientos principales y debe estar entre <strong>312 y menos de 330 horas</strong> (<code>312 &le; h &lt; 330</code>).</li>
+                        <li>Las tareas desglosadas dentro de cada requerimiento deben sumar <strong>exactamente el total declarado en el requerimiento</strong>.</li>
+                        <li>Mínimo el <strong>80%</strong> del total de horas debe corresponder a desarrollo de software.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex justify-end pt-4 mt-4 border-t border-[#d1cfcf]">
+                <button type="button" onclick="closeAnteproyectoChecklistModal()" class="px-5 py-2.5 rounded-xl bg-[#00205b] hover:bg-[#001742] text-white text-xs font-bold transition">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal Pop-Up de Datos de la Empresa (Portal Estudiante) -->
     <div id="student-company-modal" class="fixed inset-0 bg-[#00205b]/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 fade-in border border-[#d1cfcf] my-8">
@@ -430,53 +473,117 @@
     </div>
 
     <!-- =======================================================================
-         PANEL PRINCIPAL ADMINISTRATIVO
+         PANEL PRINCIPAL ADMINISTRATIVO (SIDEBAR LATERAL COLAPSABLE / DESPLEGABLE)
          ======================================================================= -->
-    <div id="admin-app" class="hidden flex-1 flex flex-col">
+    <div id="admin-app" class="hidden flex-1 flex min-h-screen">
 
-        <header class="bg-[#00205b] text-white shadow-md sticky top-0 z-30 border-b-4 border-[#dc4405]">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 shrink-0">
-                    <div class="w-10 h-10 rounded-xl bg-white text-[#00205b] flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
-                        UTN
+        <!-- Backdrop móvil cuando el sidebar está desplegado -->
+        <div id="admin-sidebar-backdrop" onclick="closeMobileAdminSidebar()" class="fixed inset-0 bg-[#00205b]/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+        <!-- Menú Lateral (Sidebar) Colapsable en Escritorio y Desplegable en Móvil -->
+        <aside id="admin-sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-[#00205b] text-white border-r-4 border-[#dc4405] flex flex-col justify-between transition-all duration-300 ease-in-out -translate-x-full lg:translate-x-0 shrink-0 shadow-xl">
+            <div class="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+                <!-- Encabezado Sidebar con Logo UTN y botón de colapsar -->
+                <div class="h-16 px-4 flex items-center justify-between border-b border-[#85b5d0]/20 shrink-0">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-white text-[#00205b] flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+                            UTN
+                        </div>
+                        <div class="sidebar-label min-w-0 transition-opacity duration-200">
+                            <p class="font-extrabold text-sm leading-tight truncate">Práctica Profesional</p>
+                            <p class="text-[11px] text-[#85b5d0] truncate">Panel Administrativo</p>
+                        </div>
                     </div>
-                    <div class="hidden xl:block">
-                        <h1 class="font-bold text-sm leading-tight">Práctica Profesional · Panel Administrativo</h1>
-                        <p id="header-admin-email" class="text-[11px] text-[#85b5d0]">admin@utn.ac.cr</p>
-                    </div>
+                    <!-- Botón cerrar en móvil -->
+                    <button type="button" onclick="closeMobileAdminSidebar()" class="lg:hidden p-1.5 rounded-lg text-[#85b5d0] hover:text-white hover:bg-white/10" title="Cerrar menú">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
                 </div>
 
-                <!-- Menú sin números en las opciones -->
-                <nav class="flex bg-[#00153d] p-1 rounded-xl border border-[#85b5d0]/30 overflow-x-auto">
-                    <button onclick="switchAdminTab('docs')" id="nav-docs" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#dc4405] text-white shadow-sm whitespace-nowrap transition">
-                        Documentos Oficiales
+                <!-- Opciones de Navegación Vertical -->
+                <nav class="p-3 space-y-1.5 flex-1">
+                    <button type="button" onclick="switchAdminTab('docs')" id="nav-docs" title="Documentos Oficiales" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#dc4405] text-white shadow-sm transition group">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                        <span class="sidebar-label truncate">Documentos Oficiales</span>
                     </button>
-                    <button onclick="switchAdminTab('practica')" id="nav-practica" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white whitespace-nowrap transition">
-                        Datos Práctica y Estudiantes
+
+                    <button type="button" onclick="switchAdminTab('practica')" id="nav-practica" title="Datos Práctica y Estudiantes" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white hover:bg-white/10 transition group">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <span class="sidebar-label truncate">Datos Práctica y Estudiantes</span>
                     </button>
-                    <button onclick="switchAdminTab('aval')" id="nav-aval" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white whitespace-nowrap transition">
-                        Cartas de Aval
+
+                    <button type="button" onclick="switchAdminTab('validacion_ant')" id="nav-validacion_ant" title="Validación Anteproyecto" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white hover:bg-white/10 transition group">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span class="sidebar-label truncate">Validación Anteproyecto</span>
                     </button>
-                    <button onclick="switchAdminTab('empresas')" id="nav-empresas" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white whitespace-nowrap transition">
-                        Base Datos Empresas
+
+                    <button type="button" onclick="switchAdminTab('aval')" id="nav-aval" title="Cartas de Aval" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white hover:bg-white/10 transition group">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <span class="sidebar-label truncate">Cartas de Aval</span>
                     </button>
-                    <button onclick="switchAdminTab('reportes')" id="nav-reportes" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white whitespace-nowrap transition">
-                        Reportes e Historial
+
+                    <button type="button" onclick="switchAdminTab('empresas')" id="nav-empresas" title="Base Datos Empresas" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white hover:bg-white/10 transition group">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        <span class="sidebar-label truncate">Base Datos Empresas</span>
+                    </button>
+
+                    <button type="button" onclick="switchAdminTab('reportes')" id="nav-reportes" title="Reportes e Historial" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white hover:bg-white/10 transition group">
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        <span class="sidebar-label truncate">Reportes e Historial</span>
                     </button>
                 </nav>
+            </div>
 
-                <div class="flex items-center gap-2 shrink-0">
-                    <button onclick="refreshAdminData()" title="Sincronizar con Drive" class="p-2 rounded-lg bg-[#00153d] hover:bg-[#85b5d0]/20 text-[#85b5d0] hover:text-white transition">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+            <!-- Pie del Sidebar: Correo, Sincronizar, Colapsar y Salir -->
+            <div class="p-3 border-t border-[#85b5d0]/20 bg-[#00153d] space-y-2 shrink-0">
+                <div class="sidebar-label px-2 py-1">
+                    <p class="text-[10px] uppercase tracking-wider text-[#85b5d0]/80 font-bold">Sesión activa</p>
+                    <p id="header-admin-email" class="text-xs text-white font-medium truncate">admin@utn.ac.cr</p>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <button type="button" onclick="refreshAdminData()" title="Sincronizar con Drive" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl bg-white/5 hover:bg-[#85b5d0]/20 text-[#85b5d0] hover:text-white text-xs font-semibold transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                        <span class="sidebar-label truncate">Sincronizar Drive</span>
                     </button>
-                    <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#dc4405] text-xs font-semibold transition">
-                        Salir
+
+                    <button type="button" onclick="toggleDesktopAdminSidebar()" id="btn-collapse-sidebar" title="Contraer o expandir menú lateral" class="hidden lg:flex w-full items-center gap-3 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[#85b5d0] hover:text-white text-xs font-semibold transition">
+                        <svg id="icon-collapse-sidebar" class="w-4 h-4 shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+                        <span class="sidebar-label truncate">Contraer menú</span>
+                    </button>
+
+                    <button type="button" onclick="logoutAdmin()" title="Cerrar sesión" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl bg-white/10 hover:bg-[#dc4405] text-white text-xs font-semibold transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                        <span class="sidebar-label truncate">Salir</span>
                     </button>
                 </div>
             </div>
-        </header>
+        </aside>
 
-        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <!-- Contenedor Principal (Topbar compacto + Contenido + Footer) -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="bg-white border-b border-[#d1cfcf] h-14 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-20 shadow-2xs">
+                <div class="flex items-center gap-3 min-w-0">
+                    <!-- Botón hamburguesa para desplegar menú en móvil/tablet -->
+                    <button type="button" onclick="openMobileAdminSidebar()" class="lg:hidden p-2 rounded-xl bg-[#00205b] text-white hover:bg-[#001742] transition" title="Abrir menú de navegación">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <!-- Botón rápido expandir/colapsar en escritorio -->
+                    <button type="button" onclick="toggleDesktopAdminSidebar()" class="hidden lg:inline-flex p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#00205b] transition" title="Mostrar u ocultar barra lateral">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-2 h-2 rounded-full bg-[#dc4405] shrink-0"></span>
+                        <h1 id="admin-current-section-title" class="font-bold text-sm sm:text-base text-[#00205b] truncate">Documentos Oficiales</h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="hidden sm:inline-block text-xs font-semibold text-slate-500">UTN · Ingeniería del Software</span>
+                </div>
+            </header>
+
+            <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
             <!-- ===============================================================
                  SECCIÓN: DOCUMENTOS OFICIALES
@@ -661,13 +768,21 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[#d1cfcf]">
-                            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                                <input type="checkbox" id="cfg-allow-late" class="w-4 h-4 accent-[#dc4405] rounded">
-                                <span class="text-xs sm:text-sm font-semibold text-[#00205b]">
-                                    Habilitar prórroga / entregas tardías de anteproyecto después de la fecha límite
-                                </span>
-                            </label>
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-3 border-t border-[#d1cfcf]">
+                            <div class="space-y-2.5">
+                                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="cfg-allow-late" class="w-4 h-4 accent-[#dc4405] rounded shrink-0">
+                                    <span class="text-xs sm:text-sm font-semibold text-[#00205b]">
+                                        Habilitar prórroga / entregas tardías de anteproyecto después de la fecha límite
+                                    </span>
+                                </label>
+                                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                                    <input type="checkbox" id="cfg-allow-final-project" class="w-4 h-4 accent-[#00205b] rounded shrink-0">
+                                    <span class="text-xs sm:text-sm font-semibold text-[#00205b]">
+                                        Habilitar subida de documento de Proyecto Final (PDF) por parte de estudiantes
+                                    </span>
+                                </label>
+                            </div>
 
                             <div class="flex flex-wrap gap-2">
                                 <button type="button" onclick="startNewPeriodForm()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs sm:text-sm transition">
@@ -847,6 +962,65 @@
                             </table>
                         </div>
                         <div id="admin-students-pagination" class="px-6 py-3.5 bg-slate-50 border-t border-[#d1cfcf] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===============================================================
+                 SECCIÓN: VALIDACIÓN ANTEPROYECTO (CONTROL POR ESTUDIANTE)
+                 =============================================================== -->
+            <section id="sec-validacion_ant" class="hidden fade-in space-y-6">
+                <div class="bg-white rounded-2xl border border-[#d1cfcf] shadow-sm p-6 space-y-5">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-[#d1cfcf] pb-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#dc4405]"></span>
+                                <h2 class="text-lg font-bold text-[#00205b]">Control y Seguimiento de Validación de Anteproyectos</h2>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">Gestión consolidada por estudiante desde <strong>Historial_Validacion_Anteproyecto</strong> con semáforo de cumplimiento y filtros de búsqueda.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">🟢 Óptimo (&ge;80% dev, 312–329h, Aprobado)</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">🟡 En proceso (60%–79% o con ajustes)</span>
+                            <span class="px-2.5 py-1 rounded-full bg-red-100 text-red-800">🔴 Crítico (&lt;60% o fuera de rango)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <input type="text" id="filter-ant-search" oninput="renderAdminAnteproyectoTable()" placeholder="Buscar por nombre, cédula, correo o archivo..." class="p-2.5 bg-slate-50 border border-[#d1cfcf] rounded-xl text-xs focus:border-[#00205b] outline-none">
+                        <select id="filter-ant-period" onchange="renderAdminAnteproyectoTable()" class="p-2.5 bg-slate-50 border border-[#d1cfcf] rounded-xl text-xs font-semibold focus:border-[#00205b] outline-none">
+                            <option value="">Todos los periodos</option>
+                        </select>
+                        <select id="filter-ant-semaforo" onchange="renderAdminAnteproyectoTable()" class="p-2.5 bg-slate-50 border border-[#d1cfcf] rounded-xl text-xs font-semibold focus:border-[#00205b] outline-none">
+                            <option value="">Semáforo: Todos</option>
+                            <option value="verde">🟢 Verde (Óptimo)</option>
+                            <option value="amarillo">🟡 Amarillo (En proceso)</option>
+                            <option value="rojo">🔴 Rojo (Crítico)</option>
+                        </select>
+                        <select id="filter-ant-estado" onchange="renderAdminAnteproyectoTable()" class="p-2.5 bg-slate-50 border border-[#d1cfcf] rounded-xl text-xs font-semibold focus:border-[#00205b] outline-none">
+                            <option value="">Estado de entrega: Todos</option>
+                            <option value="Enviado">Enviado a Comisión</option>
+                            <option value="Pendiente">Pendiente de envío definitivo</option>
+                        </select>
+                    </div>
+
+                    <div class="overflow-x-auto border border-[#d1cfcf] rounded-xl">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr class="bg-slate-100 text-[#00205b] border-b border-[#d1cfcf]">
+                                    <th class="py-3 px-4 font-bold">Semáforo</th>
+                                    <th class="py-3 px-4 font-bold">Estudiante / Periodo</th>
+                                    <th class="py-3 px-4 font-bold">Último Archivo</th>
+                                    <th class="py-3 px-4 font-bold text-center">Horas (Total / Dev)</th>
+                                    <th class="py-3 px-4 font-bold text-center">% Desarrollo</th>
+                                    <th class="py-3 px-4 font-bold text-center">Dictamen / Entrega</th>
+                                    <th class="py-3 px-4 font-bold text-right">Gestión</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-ant-tbody" class="divide-y divide-[#d1cfcf]">
+                                <tr><td colspan="7" class="py-6 text-center text-slate-400">Sin registros de validación de anteproyecto.</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </section>
@@ -1409,11 +1583,12 @@
                 </div>
 
             </section>
-        </main>
+            </main>
 
-        <footer class="py-4 text-center text-xs text-slate-500 border-t border-[#d1cfcf] bg-white">
-            Universidad Técnica Nacional (UTN) · Módulo Administrativo de Práctica Profesional
-        </footer>
+            <footer class="py-4 text-center text-xs text-slate-500 border-t border-[#d1cfcf] bg-white">
+                Universidad Técnica Nacional (UTN) · Módulo Administrativo de Práctica Profesional
+            </footer>
+        </div>
     </div>
 
     <!-- =======================================================================
@@ -1433,12 +1608,15 @@
                 </div>
 
                 <!-- Navegación entre secciones del estudiante -->
-                <nav class="flex bg-[#00153d] p-1 rounded-xl border border-[#85b5d0]/30 overflow-x-auto">
-                    <button onclick="switchStudentTab('bienvenida')" id="stu-nav-bienvenida" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#dc4405] text-white shadow-sm whitespace-nowrap transition">
-                        Información y Documentos
+                <nav class="flex items-center bg-[#00153d] p-1 rounded-xl border border-[#85b5d0]/30 shrink-0">
+                    <button onclick="switchStudentTab('bienvenida')" id="stu-nav-bienvenida" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-[#dc4405] text-white shadow-sm whitespace-nowrap transition">
+                        Información Principal
                     </button>
-                    <button onclick="switchStudentTab('registro')" id="stu-nav-registro" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white whitespace-nowrap transition">
-                        Registro de Información Personal
+                    <button onclick="switchStudentTab('registro')" id="stu-nav-registro" class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-[#85b5d0] hover:text-white whitespace-nowrap transition">
+                        Registro Personal
+                    </button>
+                    <button onclick="switchStudentTab('anteproyecto')" id="stu-nav-anteproyecto" title="Debes completar y guardar todos los campos obligatorios en Registro Personal para habilitar esta opción." class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 opacity-60 cursor-not-allowed whitespace-nowrap transition">
+                        Documento de Anteproyecto
                     </button>
                 </nav>
 
@@ -1525,18 +1703,41 @@
                     </div>
                 </div>
 
-                <!-- Acceso directo a completar Registro de Información Personal -->
-                <div class="bg-white rounded-2xl border border-[#85b5d0] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h3 class="text-sm sm:text-base font-bold text-[#00205b]">¿Listo para registrar o actualizar tus datos del periodo?</h3>
-                        <p id="student-attempt-summary-text" class="text-xs text-slate-600 mt-0.5">
-                            Completa el formulario de Registro de Información Personal para formalizar tu inicio en etapa de Anteproyecto.
-                        </p>
+                <!-- Subida de Documento de Proyecto Final (PDF) -->
+                <div id="stu-final-project-card" class="bg-white rounded-2xl border border-[#d1cfcf] shadow-sm p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#00205b]"></span>
+                                <h3 class="text-base font-bold text-[#00205b]">Entrega de Documento de Proyecto Final (PDF)</h3>
+                            </div>
+                            <p class="text-xs text-slate-600 mt-0.5">
+                                Documento independiente del anteproyecto. Se sube directamente en formato <strong>PDF</strong> a la carpeta <strong>Proyectos Finales</strong> del periodo (sin revisión automatizada).
+                            </p>
+                        </div>
+                        <span id="stu-final-project-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 self-start sm:self-auto">
+                            Verificando habilitación...
+                        </span>
                     </div>
-                    <button type="button" onclick="switchStudentTab('registro')" class="px-5 py-2.5 rounded-xl bg-[#dc4405] hover:bg-[#b83703] text-white text-xs sm:text-sm font-bold shadow-sm shrink-0 transition">
-                        Ir a Registro de Información Personal →
-                    </button>
+
+                    <div id="stu-final-project-disabled-notice" class="hidden p-3.5 rounded-xl bg-slate-50 border border-[#d1cfcf] text-xs text-slate-600">
+                        La subida del documento de proyecto final no está habilitada en este momento por la coordinación.
+                    </div>
+
+                    <form id="stu-final-project-form" onsubmit="handleUploadFinalProjectPdf(event)" class="hidden grid grid-cols-1 md:grid-cols-12 gap-3 items-end pt-2 border-t border-[#d1cfcf]">
+                        <div class="md:col-span-8">
+                            <label class="block text-xs font-bold uppercase text-[#00205b] mb-1">Archivo del Proyecto Final (Obligatorio .PDF) *</label>
+                            <input type="file" id="stu-final-project-file" accept=".pdf,application/pdf" required class="w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#00205b] file:text-white hover:file:bg-[#001742] bg-slate-50 border border-[#d1cfcf] rounded-xl p-1.5">
+                        </div>
+                        <div class="md:col-span-4">
+                            <button type="submit" id="btn-upload-final-project" class="w-full py-2.5 px-4 bg-[#dc4405] hover:bg-[#b83703] text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm transition">
+                                Subir Proyecto Final (PDF)
+                            </button>
+                        </div>
+                    </form>
                 </div>
+
+
             </section>
 
             <!-- ===============================================================
@@ -1757,6 +1958,226 @@
                     </form>
                 </div>
             </section>
+
+            <!-- ===============================================================
+                 SECCIÓN ESTUDIANTE 3: DOCUMENTO DE ANTEPROYECTO (VALIDACIÓN IA + ENTREGA)
+                 =============================================================== -->
+            <section id="stu-sec-anteproyecto" class="hidden space-y-6 fade-in">
+
+                <!-- Encabezado y carga del documento .docx -->
+                <div class="bg-white rounded-2xl border border-[#d1cfcf] shadow-sm overflow-hidden">
+                    <div class="px-6 py-4 bg-[#00205b] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#dc4405]"></span>
+                                <h2 class="text-lg font-bold">Validación y Entrega de Documento de Anteproyecto (.docx)</h2>
+                            </div>
+                            <p class="text-xs text-[#85b5d0] mt-0.5">
+                                Sube tu anteproyecto en formato Word (<strong>.docx</strong>) para verificar formato vs. machote, ortografía, narrativa y horas de desarrollo (312 a &lt;330 h y &ge;80% desarrollo) antes de enviarlo a la Comisión.
+                            </p>
+                        </div>
+                        <span id="ant-period-badge" class="inline-flex items-center justify-center text-center leading-none px-4 py-1.5 rounded-full bg-[#dc4405] text-white text-xs font-bold self-start sm:self-center shrink-0">
+                            Periodo: --
+                        </span>
+                    </div>
+
+                    <div class="p-6 space-y-5">
+                        <!-- Aviso de bloqueo por fecha límite / configuración administrativa -->
+                        <div id="ant-deadline-lock-banner" class="hidden p-4 rounded-2xl bg-red-50 border-2 border-[#dc4405] text-xs sm:text-sm text-red-950 flex items-start gap-3">
+                            <span class="text-lg leading-none">🔒</span>
+                            <div>
+                                <p class="font-bold text-[#dc4405]">Carga y validación de anteproyecto deshabilitada</p>
+                                <p id="ant-deadline-lock-reason" class="mt-0.5 text-slate-700">La recepción de documentos de anteproyecto no está habilitada actualmente.</p>
+                            </div>
+                        </div>
+
+                        <!-- Panel informativo y botón pop-up Checklist previo al análisis -->
+                        <div class="bg-[#85b5d0]/15 border border-[#85b5d0] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="text-xs text-[#00205b]">
+                                <p class="font-bold text-sm">Lista de verificación previa al análisis del Anteproyecto</p>
+                                <p class="text-slate-600 mt-0.5">Revisa los requisitos de formato vs. machote, narrativa, horas (312 a &lt;330 h) y cuadre exacto de tareas antes de validar tu <strong>.docx</strong>.</p>
+                            </div>
+                            <button type="button" onclick="openAnteproyectoChecklistModal()" class="px-4 py-2.5 rounded-xl bg-[#00205b] hover:bg-[#001742] text-white text-xs font-bold shadow-sm shrink-0 transition">
+                                Ver Checklist del Anteproyecto
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <div class="md:col-span-7">
+                                <label class="block text-xs font-bold uppercase text-[#00205b] mb-1.5">1. Selecciona el archivo de Anteproyecto (.docx) *</label>
+                                <input type="file" id="ant-docx-file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onchange="onAnteproyectoFileSelected(event)" class="w-full h-[46px] text-xs text-slate-700 file:mr-3 file:h-[34px] file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#00205b] file:text-white hover:file:bg-[#001742] disabled:opacity-50 disabled:cursor-not-allowed file:disabled:bg-slate-400 bg-slate-50 border border-[#d1cfcf] rounded-xl p-1.5">
+                            </div>
+                            <div class="md:col-span-5 md:pt-6 flex items-center gap-2">
+                                <button type="button" onclick="runAnteproyectoValidation(false)" id="btn-validate-anteproyecto" class="flex-1 h-[46px] px-4 bg-[#dc4405] hover:bg-[#b83703] disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold rounded-xl text-xs sm:text-sm shadow-sm transition inline-flex items-center justify-center">
+                                    Validar Anteproyecto
+                                </button>
+                                <button type="button" onclick="scrollToAnteproyectoHistory()" class="h-[46px] px-4 bg-slate-100 hover:bg-slate-200 text-[#00205b] border border-[#d1cfcf] font-bold rounded-xl text-xs transition inline-flex items-center justify-center shrink-0" title="Ir al historial de revisiones">
+                                    Historial
+                                </button>
+                            </div>
+                            <div class="md:col-span-12 -mt-2">
+                                <p id="ant-selected-file-label" class="text-[11px] text-slate-500">Ningún archivo .docx seleccionado aún.</p>
+                            </div>
+                        </div>
+
+                        <!-- Opcional: Justificaciones previas antes de la primera validación -->
+                        <div class="p-4 rounded-xl bg-slate-50 border border-[#d1cfcf] space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="block text-xs font-bold uppercase text-[#00205b]">Justificaciones previas por código de requerimiento (Opcional)</label>
+                                <span class="text-[11px] text-slate-500">Formato: <code class="bg-white px-1.5 py-0.5 rounded border">Req-001: Justificación técnica...</code></span>
+                            </div>
+                            <textarea id="ant-initial-justifications" rows="2" placeholder="Ejemplo: Req-004: Incluye configuración de pipelines CI/CD, scripts de migración y pruebas automatizadas de integración..." class="w-full p-2.5 bg-white border border-[#d1cfcf] rounded-xl text-xs focus:border-[#00205b] outline-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===========================================================
+                     2. TABLERO DE RETROALIMENTACIÓN EN PANTALLA
+                     =========================================================== -->
+                <div id="ant-feedback-board" class="hidden space-y-5 fade-in">
+
+                    <!-- Banner de Dictamen General -->
+                    <div id="ant-verdict-banner" class="p-5 rounded-2xl border-2 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span id="ant-verdict-pill" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase">Dictamen</span>
+                                <span id="ant-verdict-timestamp" class="text-xs text-slate-500"></span>
+                            </div>
+                            <h3 id="ant-verdict-title" class="text-base sm:text-lg font-extrabold text-[#00205b]">Resultado de la Revisión</h3>
+                            <p id="ant-verdict-subtitle" class="text-xs sm:text-sm text-slate-700"></p>
+                        </div>
+
+                        <!-- Botón de Subida Definitiva a Drive (habilitado solo si aprobado_final === true) -->
+                        <div class="flex flex-col items-stretch sm:items-end gap-1.5 shrink-0">
+                            <button type="button" id="btn-finalize-anteproyecto" onclick="finalizeAnteproyectoSubmit()" disabled class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold text-xs sm:text-sm shadow-md transition">
+                                Enviar Anteproyecto Definitivo a Comisión
+                            </button>
+                            <span id="ant-finalize-hint" class="text-[11px] font-semibold text-slate-500">
+                                Disponible únicamente cuando todos los criterios estén aprobados.
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Resumen de Métricas de Horas y Desarrollo -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div id="ant-kpi-horas-card" class="bg-white p-4 rounded-2xl border border-[#d1cfcf] shadow-sm">
+                            <p class="text-[11px] font-bold uppercase text-slate-400">Total de Horas</p>
+                            <p id="ant-kpi-total-horas" class="text-2xl font-extrabold text-[#00205b] mt-1">0 h</p>
+                            <p id="ant-kpi-horas-rule" class="text-xs font-semibold mt-0.5">Meta: 312 &le; horas &lt; 330</p>
+                        </div>
+                        <div id="ant-kpi-dev-card" class="bg-white p-4 rounded-2xl border border-[#d1cfcf] shadow-sm">
+                            <p class="text-[11px] font-bold uppercase text-slate-400">% Desarrollo</p>
+                            <p id="ant-kpi-pct-dev" class="text-2xl font-extrabold text-[#00205b] mt-1">0.0%</p>
+                            <p id="ant-kpi-dev-rule" class="text-xs font-semibold mt-0.5">Meta: &ge; 80.0% Desarrollo</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-[#d1cfcf] shadow-sm">
+                            <p class="text-[11px] font-bold uppercase text-emerald-700">Horas Desarrollo</p>
+                            <p id="ant-kpi-horas-dev" class="text-2xl font-extrabold text-emerald-700 mt-1">0 h</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Tareas técnicas aprobadas</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-[#d1cfcf] shadow-sm">
+                            <p class="text-[11px] font-bold uppercase text-amber-700">Horas No Desarrollo</p>
+                            <p id="ant-kpi-horas-nodev" class="text-2xl font-extrabold text-amber-700 mt-1">0 h</p>
+                            <p class="text-xs text-slate-500 mt-0.5">Gestión, reuniones o manuales</p>
+                        </div>
+                    </div>
+
+                    <!-- Bloques de Revisión: Formato/Estructura, Ortografía/Gramática y Narrativa -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                        <!-- Bloque 1: Formato y Estructura vs. Machote -->
+                        <div class="bg-white rounded-2xl border border-[#d1cfcf] shadow-sm overflow-hidden flex flex-col">
+                            <div class="px-5 py-3.5 bg-slate-50 border-b border-[#d1cfcf] flex items-center justify-between">
+                                <h4 class="text-xs sm:text-sm font-bold text-[#00205b]">1. Formato y Estructura vs. Machote</h4>
+                                <span id="ant-badge-formato" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold">--</span>
+                            </div>
+                            <div id="ant-list-formato" class="p-5 text-xs text-slate-700 space-y-2 flex-1"></div>
+                        </div>
+
+                        <!-- Bloque 2: Ortografía y Gramática -->
+                        <div class="bg-white rounded-2xl border border-[#d1cfcf] shadow-sm overflow-hidden flex flex-col">
+                            <div class="px-5 py-3.5 bg-slate-50 border-b border-[#d1cfcf] flex items-center justify-between">
+                                <h4 class="text-xs sm:text-sm font-bold text-[#00205b]">2. Ortografía y Gramática</h4>
+                                <span id="ant-badge-ortografia" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold">--</span>
+                            </div>
+                            <div id="ant-list-ortografia" class="p-5 text-xs text-slate-700 space-y-2.5 flex-1 max-h-80 overflow-y-auto"></div>
+                        </div>
+
+                        <!-- Bloque 3: Narrativa por Sección -->
+                        <div class="bg-white rounded-2xl border border-[#d1cfcf] shadow-sm overflow-hidden flex flex-col">
+                            <div class="px-5 py-3.5 bg-slate-50 border-b border-[#d1cfcf] flex items-center justify-between">
+                                <h4 class="text-xs sm:text-sm font-bold text-[#00205b]">3. Narrativa por Sección</h4>
+                                <span id="ant-badge-narrativa" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold">--</span>
+                            </div>
+                            <div id="ant-list-narrativa" class="p-5 text-xs text-slate-700 space-y-2.5 flex-1 max-h-80 overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Bloque 4: Tabla de Requerimientos, Horas, Categorías y Justificación para Revalidar -->
+                    <div class="bg-white rounded-2xl border border-[#d1cfcf] shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 bg-[#00205b]/5 border-b border-[#d1cfcf] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h4 class="text-sm sm:text-base font-bold text-[#00205b]">4. Desglose de Requerimientos, Horas y Categorías</h4>
+                                <p class="text-xs text-slate-600 mt-0.5">
+                                    Si algún requerimiento fue clasificado como <strong>No Desarrollo</strong> pero conlleva trabajo técnico real, ingresa tu justificación y pulsa <strong>Revalidar con justificaciones</strong>.
+                                </p>
+                            </div>
+                            <button type="button" id="btn-revalidate-anteproyecto" onclick="runAnteproyectoValidation(true)" class="px-4 py-2.5 rounded-xl bg-[#00205b] hover:bg-[#001742] text-white text-xs font-bold shadow-sm shrink-0 transition">
+                                Revalidar con justificaciones
+                            </button>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#00205b] text-white text-[11px] font-bold uppercase">
+                                        <th class="py-3 px-4">Código</th>
+                                        <th class="py-3 px-4">Requerimiento y Tareas</th>
+                                        <th class="py-3 px-4 text-center">Horas</th>
+                                        <th class="py-3 px-4 text-center">Categoría</th>
+                                        <th class="py-3 px-4">Motivo / Dictamen IA</th>
+                                        <th class="py-3 px-4 min-w-[240px]">Justificación del Estudiante</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ant-requirements-tbody" class="divide-y divide-[#d1cfcf]/70 text-xs">
+                                    <tr><td colspan="6" class="py-6 text-center text-slate-400">Sube y valida un archivo .docx para visualizar los requerimientos.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===========================================================
+                     3. HISTORIAL DE VALIDACIONES DEL ANTEPROYECTO
+                     =========================================================== -->
+                <div id="ant-history-section" class="bg-white rounded-2xl border border-[#d1cfcf] shadow-sm overflow-hidden scroll-mt-20">
+                    <div class="px-6 py-4 bg-slate-50 border-b border-[#d1cfcf] flex items-center justify-between">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-bold text-[#00205b]">Historial de Revisiones del Anteproyecto</h3>
+                            <p class="text-xs text-slate-500">Registro persistente de todas las validaciones y entregas realizadas en el periodo.</p>
+                        </div>
+                        <span id="ant-history-count-badge" class="px-3 py-1 rounded-full bg-[#00205b] text-white text-xs font-bold">0 registros</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-[#d1cfcf] text-[11px] font-bold uppercase text-slate-600">
+                                    <th class="py-2.5 px-4">Fecha</th>
+                                    <th class="py-2.5 px-4">Archivo</th>
+                                    <th class="py-2.5 px-4 text-center">Horas Totales</th>
+                                    <th class="py-2.5 px-4 text-center">% Desarrollo</th>
+                                    <th class="py-2.5 px-4 text-center">Dictamen</th>
+                                    <th class="py-2.5 px-4 text-center">Estado Entrega</th>
+                                    <th class="py-2.5 px-4 text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ant-history-tbody" class="divide-y divide-[#d1cfcf]/70 text-xs">
+                                <tr><td colspan="7" class="py-6 text-center text-slate-400">Sin validaciones registradas todavía.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
         </main>
 
         <footer class="py-4 text-center text-xs text-slate-500 border-t border-[#d1cfcf] bg-white">
@@ -1768,7 +2189,7 @@
     <script>
         const ADMIN_STORAGE_KEY = 'utn_practica_portal_session_v2';
         const PANELS_STATE_KEY = 'utn_practica_collapsed_panels_v1';
-        const DEFAULT_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbzmzVRp8VfzJ4AT76gyy4F-vBYvjPDuC68hi8PjhDKA8kBljVTAfy8Gda3GcrCSgyXM/exec';
+        const DEFAULT_BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxeusIHl-_WBBB6855Gz64NBqkZGd21r0Wl45jGOD5jToWq7hBDYGzr_s8Bz0iJMAd5/exec';
         const PAGE_SIZE = 10;
 
         let adminSession = {
@@ -1785,6 +2206,7 @@
             companies: [],
             companyViewMode: 'cards',
             emailLogs: [],
+            anteproyectoLogs: [],
             filteredStudents: [],
             adminStudentsPage: 1,
             reportStudentsPage: 1,
@@ -1797,7 +2219,12 @@
                 currentAttempt: null,
                 currentCompany: null,
                 prefillProfile: null,
-                availablePeers: []
+                availablePeers: [],
+                anteproyectoFile: null,
+                anteproyectoBase64: '',
+                anteproyectoValidacionId: '',
+                anteproyectoEvaluation: null,
+                anteproyectoHistory: []
             }
         };
 
@@ -1823,6 +2250,7 @@
         window.onload = async function () {
             loadAdminSession();
             loadCollapsedPanelsState();
+            initAdminSidebarState();
             applyAllPanelsCollapseState();
             renderCurriculumChecklist('stu-cursos-checklist', 'stu-curso-chk', 'stu-cursos-count-badge', 'stu-cursos-detalle');
             renderCurriculumChecklist('self-cursos-checklist', 'self-curso-chk', 'self-cursos-count-badge', 'self-cursos-detalle');
@@ -1840,11 +2268,21 @@
 
         // --- COMPRESIÓN / EXPANSIÓN DE PANELES ---
         function loadCollapsedPanelsState() {
+            const defaults = {
+                'panel-active-anteproyecto': true,
+                'panel-active-practica': true,
+                'panel-active-prorroga': true
+            };
             try {
                 const raw = localStorage.getItem(PANELS_STATE_KEY);
-                if (raw) store.collapsedPanels = JSON.parse(raw) || {};
+                if (raw) {
+                    const parsed = JSON.parse(raw) || {};
+                    store.collapsedPanels = { ...defaults, ...parsed };
+                } else {
+                    store.collapsedPanels = defaults;
+                }
             } catch (e) {
-                store.collapsedPanels = {};
+                store.collapsedPanels = defaults;
             }
         }
 
@@ -2273,12 +2711,23 @@
             }
         }
 
-        function logoutPortal() {
+        function performLogoutAction() {
             adminSession.token = '';
             adminSession.role = '';
             saveAdminSession();
             resetLoginSteps();
             showLoginScreen();
+        }
+
+        function logoutPortal() {
+            openConfirm(
+                'Cerrar sesión',
+                '¿Estás seguro de que deseas cerrar tu sesión actual? Deberás ingresar nuevamente tu correo y código PIN.',
+                () => {
+                    performLogoutAction();
+                    showToast('Sesión cerrada correctamente.', 'info');
+                }
+            );
         }
 
         function logoutAdmin() {
@@ -2288,20 +2737,97 @@
         // =====================================================================
         // LÓGICA DEL PORTAL DEL ESTUDIANTE
         // =====================================================================
+        function isStudentPersonalRecordComplete() {
+            const attempt = store.studentData.currentAttempt;
+            if (!attempt || !attempt.StudentID) return false;
+
+            const cedula = document.getElementById('self-cedula')?.value.trim() || attempt.Cedula || '';
+            const nombre = document.getElementById('self-nombre')?.value.trim() || attempt.Nombre || '';
+            const telefono = document.getElementById('self-telefono')?.value.trim() || attempt.Telefono || '';
+            const genero = document.getElementById('self-genero')?.value.trim() || attempt.Genero || '';
+            const correoPers = document.getElementById('self-correo-pers')?.value.trim() || attempt.CorreoPersonal || '';
+            const estadoUni = document.getElementById('self-estado-uni')?.value.trim() || attempt.EstadoUniversidad || '';
+            const esBecado = document.getElementById('self-beca')?.value.trim() || attempt.EsBecado || 'No';
+            const tipoBeca = document.getElementById('self-tipo-beca')?.value.trim() || attempt.TipoBeca || '';
+            const tipoPractica = document.getElementById('self-tipo-practica')?.value.trim() || attempt.TipoPractica || '';
+            const modalidadPart = document.getElementById('self-modalidad-participacion')?.value.trim() || attempt.ModalidadParticipacion || 'Individual';
+            const partnerId = document.getElementById('self-partner-select')?.value.trim() || attempt.IdCompanero || '';
+            const proyecto = document.getElementById('self-proyecto')?.value.trim() || attempt.NombreProyecto || '';
+            const empresa = document.getElementById('self-empresa')?.value.trim() || attempt.NombreEmpresa || '';
+            const debeCursos = document.getElementById('self-debe-cursos')?.value.trim() || attempt.DebeCursosMalla || 'No';
+            const cursosDetalle = document.getElementById('self-cursos-detalle')?.value.trim() || attempt.DetalleCursosMalla || '';
+
+            if (!cedula || !nombre || !telefono || !genero || !correoPers || !estadoUni || !tipoPractica) return false;
+            if (esBecado === 'Sí' && !tipoBeca) return false;
+            if (modalidadPart === 'En pareja' && !partnerId) return false;
+            if (debeCursos === 'Sí' && !cursosDetalle) return false;
+
+            if (tipoPractica !== 'Aún no tengo un proyecto o una empresa') {
+                if (!proyecto || !empresa) return false;
+                if (tipoPractica === 'Práctica supervisada' || tipoPractica === 'Proyecto programado') {
+                    const comp = store.studentData.currentCompany || {};
+                    const empContacto = document.getElementById('emp-modal-contacto')?.value.trim() || comp['Nombre Contacto'] || '';
+                    const empTel = document.getElementById('emp-modal-telefono')?.value.trim() || comp['Teléfono'] || '';
+                    const empCorreo = document.getElementById('emp-modal-correo')?.value.trim() || comp['Correo Electrónico'] || '';
+                    if (!empContacto || !empTel || !empCorreo) return false;
+                }
+            }
+            return true;
+        }
+
+        function updateAnteproyectoMenuAvailability() {
+            const navBtn = document.getElementById('stu-nav-anteproyecto');
+            if (!navBtn) return;
+            const enabled = isStudentPersonalRecordComplete();
+            if (enabled) {
+                navBtn.classList.remove('opacity-60', 'cursor-not-allowed', 'text-slate-500');
+                navBtn.classList.add('text-[#85b5d0]', 'hover:text-white');
+                navBtn.title = 'Validar y entregar documento de anteproyecto';
+            } else {
+                navBtn.classList.add('opacity-60', 'cursor-not-allowed', 'text-slate-500');
+                navBtn.classList.remove('text-[#85b5d0]', 'hover:text-white');
+                navBtn.title = 'Debes completar y guardar todos los campos obligatorios en Registro Personal para habilitar esta opción.';
+            }
+        }
+
+        function openAnteproyectoChecklistModal() {
+            const m = document.getElementById('anteproyecto-checklist-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+
+        function closeAnteproyectoChecklistModal() {
+            const m = document.getElementById('anteproyecto-checklist-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
         function switchStudentTab(tab) {
-            const tabs = ['bienvenida', 'registro'];
+            if (tab === 'anteproyecto' && !isStudentPersonalRecordComplete()) {
+                showToast('Debes completar y guardar todos los campos obligatorios en "Registro Personal" antes de habilitar Documento de Anteproyecto.', 'warning');
+                switchStudentTab('registro');
+                return;
+            }
+            const tabs = ['bienvenida', 'registro', 'anteproyecto'];
             tabs.forEach(t => {
                 const sec = document.getElementById(`stu-sec-${t}`);
                 const nav = document.getElementById(`stu-nav-${t}`);
                 if (!sec || !nav) return;
                 if (t === tab) {
                     sec.classList.remove('hidden');
-                    nav.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#dc4405] text-white shadow-sm whitespace-nowrap transition';
+                    nav.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold bg-[#dc4405] text-white shadow-sm whitespace-nowrap transition';
                 } else {
                     sec.classList.add('hidden');
-                    nav.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white whitespace-nowrap transition';
+                    nav.className = 'px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-[#85b5d0] hover:text-white whitespace-nowrap transition';
                 }
             });
+            updateAnteproyectoMenuAvailability();
+            if (tab === 'anteproyecto') {
+                const antBadge = document.getElementById('ant-period-badge');
+                if (antBadge) {
+                    antBadge.textContent = `Periodo: ${store.studentData.activePeriod?.CicloAnio || 'Sin definir'}`;
+                }
+                applyAnteproyectoDeadlineLockUI();
+                loadAnteproyectoHistory(true);
+            }
         }
 
         async function refreshStudentPortalData(silent = false) {
@@ -2355,21 +2881,37 @@
                 const isLateAllowed = String(period.PermitirEntregasTardias || '').toLowerCase().startsWith('s');
                 if (isLateAllowed) lateBadge.classList.remove('hidden');
                 else lateBadge.classList.add('hidden');
+
+                const finalRaw = String(period.PermitirProyectoFinal || '').trim().toLowerCase();
+                const isFinalAllowed = finalRaw.startsWith('s') || finalRaw === 'true' || finalRaw === '1';
+                const fpBadge = document.getElementById('stu-final-project-status-badge');
+                const fpForm = document.getElementById('stu-final-project-form');
+                const fpNotice = document.getElementById('stu-final-project-disabled-notice');
+                if (fpBadge && fpForm && fpNotice) {
+                    if (isFinalAllowed) {
+                        fpBadge.textContent = 'Habilitado (Solo PDF)';
+                        fpBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 self-start sm:self-auto';
+                        fpForm.classList.remove('hidden');
+                        fpNotice.classList.add('hidden');
+                    } else {
+                        fpBadge.textContent = 'No habilitado';
+                        fpBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 self-start sm:self-auto';
+                        fpForm.classList.add('hidden');
+                        fpNotice.classList.remove('hidden');
+                    }
+                }
             } else {
                 periodBadge.textContent = 'Periodo activo: Sin configurar';
             }
+            applyAnteproyectoDeadlineLockUI();
 
             if (attempt) {
                 const pairSuffix = (attempt.ModalidadParticipacion === 'En pareja' && attempt.NombreCompanero)
                     ? ` · En pareja con ${attempt.NombreCompanero}`
                     : '';
                 attemptBadge.textContent = `Estado en este ciclo: ${attempt.EstadoPractica || 'Anteproyecto'}${pairSuffix}`;
-                document.getElementById('student-attempt-summary-text').textContent =
-                    `Ya tienes un registro para el periodo ${attempt.Periodo} (${attempt.NombreProyecto || 'Sin título de proyecto'}). Puedes revisar o actualizar tus datos cuando lo necesites.`;
             } else {
                 attemptBadge.textContent = 'Estado: Pendiente de registro';
-                document.getElementById('student-attempt-summary-text').textContent =
-                    'Aún no has registrado tu información para el periodo vigente. Completa el formulario para iniciar tu proceso.';
             }
 
             document.getElementById('stu-docs-count-badge').textContent = `${docs.length} documento${docs.length === 1 ? '' : 's'}`;
@@ -2701,23 +3243,657 @@
             }
         }
 
+
+        async function handleUploadFinalProjectPdf(event) {
+            event.preventDefault();
+            const fileInput = document.getElementById('stu-final-project-file');
+            const file = fileInput ? fileInput.files[0] : null;
+            if (!file) {
+                showToast('Selecciona un archivo PDF para subir.', 'warning');
+                return;
+            }
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+            if (!isPdf) {
+                showToast('Solo se admite formato PDF (.pdf) para el documento de proyecto final.', 'warning');
+                fileInput.value = '';
+                return;
+            }
+            if (file.size > 20 * 1024 * 1024) {
+                showToast('El archivo PDF supera el límite de 20 MB.', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('btn-upload-final-project');
+            btn.disabled = true;
+            btn.textContent = 'Subiendo PDF...';
+
+            try {
+                const base64Data = await fileToBase64(file);
+                const periodoStr = store.studentData.activePeriod?.CicloAnio || '';
+                const profileStudentName = (
+                    document.getElementById('self-nombre')?.value.trim() ||
+                    store.studentData.currentAttempt?.Nombre ||
+                    store.studentData.prefillProfile?.Nombre ||
+                    ''
+                );
+                const res = await apiPost({
+                    action: 'uploadFinalProjectPdf',
+                    document: {
+                        fileName: file.name,
+                        mimeType: 'application/pdf',
+                        base64Data,
+                        periodo: periodoStr,
+                        studentName: profileStudentName
+                    }
+                });
+                if (res.status === 'ok') {
+                    fileInput.value = '';
+                    showToast(res.message || 'Documento de proyecto final (PDF) subido correctamente.', 'success');
+                } else {
+                    showToast(res.message || 'No se pudo subir el documento PDF.', 'error');
+                }
+            } catch (err) {
+                showToast('Error al subir el documento PDF.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Subir Proyecto Final (PDF)';
+            }
+        }
+
+
+        // =====================================================================
+        // LÓGICA DE VALIDACIÓN Y ENTREGA DE ANTEPROYECTO (.DOCX)
+        // =====================================================================
+        function getAnteproyectoDeadlineLockState() {
+            const period = store.studentData.activePeriod;
+            if (!period) return { blocked: false, reason: '' };
+
+            const lateRaw = String(period.PermitirEntregasTardias || '').trim().toLowerCase();
+            const isLateAllowed = lateRaw === 'sí' || lateRaw === 'si' || lateRaw === 'true' || lateRaw === '1';
+            if (isLateAllowed) {
+                return { blocked: false, reason: '' };
+            }
+
+            const deadlineIso = formatDateInput(period.FechaFinAnteproyecto);
+            if (deadlineIso) {
+                const parts = deadlineIso.split('-').map(Number);
+                if (parts.length === 3) {
+                    const deadlineEnd = new Date(parts[0], parts[1] - 1, parts[2], 23, 59, 59, 999);
+                    if (new Date() > deadlineEnd) {
+                        return {
+                            blocked: true,
+                            reason: `La fecha límite de entrega del anteproyecto (${formatDateDMY(deadlineIso)}) ha vencido y no se encuentra habilitada una prórroga.`
+                        };
+                    }
+                }
+            }
+            return { blocked: false, reason: '' };
+        }
+
+        function applyAnteproyectoDeadlineLockUI() {
+            const state = getAnteproyectoDeadlineLockState();
+            const banner = document.getElementById('ant-deadline-lock-banner');
+            const reasonEl = document.getElementById('ant-deadline-lock-reason');
+            const fileInput = document.getElementById('ant-docx-file');
+            const btnValidate = document.getElementById('btn-validate-anteproyecto');
+            const btnRevalidate = document.getElementById('btn-revalidate-anteproyecto');
+
+            if (state.blocked) {
+                if (banner) banner.classList.remove('hidden');
+                if (reasonEl) reasonEl.textContent = state.reason;
+                if (fileInput) {
+                    fileInput.value = '';
+                    fileInput.disabled = true;
+                }
+                if (btnValidate) btnValidate.disabled = true;
+                if (btnRevalidate) btnRevalidate.disabled = true;
+                store.studentData.anteproyectoFile = null;
+                store.studentData.anteproyectoBase64 = '';
+            } else {
+                if (banner) banner.classList.add('hidden');
+                if (fileInput) fileInput.disabled = false;
+                if (btnValidate) btnValidate.disabled = false;
+                if (btnRevalidate) btnRevalidate.disabled = false;
+            }
+        }
+
+        function scrollToAnteproyectoHistory() {
+            loadAnteproyectoHistory(true);
+            const target = document.getElementById('ant-history-section');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function onAnteproyectoFileSelected(event) {
+            const lockState = getAnteproyectoDeadlineLockState();
+            if (lockState.blocked) {
+                applyAnteproyectoDeadlineLockUI();
+                showToast(lockState.reason, 'warning');
+                return;
+            }
+            const file = event.target?.files?.[0] || null;
+            const label = document.getElementById('ant-selected-file-label');
+            if (!file) {
+                store.studentData.anteproyectoFile = null;
+                store.studentData.anteproyectoBase64 = '';
+                if (label) label.textContent = 'Ningún archivo .docx seleccionado aún.';
+                return;
+            }
+            if (!/\.docx$/i.test(file.name)) {
+                showToast('Solo se admite formato Word (.docx) para el anteproyecto.', 'warning');
+                event.target.value = '';
+                store.studentData.anteproyectoFile = null;
+                store.studentData.anteproyectoBase64 = '';
+                if (label) label.textContent = 'Ningún archivo .docx seleccionado aún.';
+                return;
+            }
+            store.studentData.anteproyectoFile = file;
+            store.studentData.anteproyectoBase64 = '';
+            if (label) {
+                label.innerHTML = `<span class="text-[#00205b] font-bold">Archivo listo:</span> ${escapeHTML(file.name)} (${(file.size / 1024).toFixed(1)} KB)`;
+            }
+        }
+
+        function collectAnteproyectoJustifications(isRevalidation) {
+            const map = {};
+            // 1. Parsear textarea inicial si existe (líneas "Req-001: texto...")
+            const rawInitial = document.getElementById('ant-initial-justifications')?.value || '';
+            rawInitial.split(/\r?\n/).forEach(line => {
+                const idx = line.indexOf(':');
+                if (idx > 0) {
+                    const code = line.slice(0, idx).trim();
+                    const text = line.slice(idx + 1).trim();
+                    if (code && text) map[code] = text;
+                }
+            });
+
+            // 2. Si es revalidación, leer los inputs individuales por fila de requerimiento
+            if (isRevalidation) {
+                document.querySelectorAll('.ant-req-justif-input').forEach(inp => {
+                    const code = String(inp.dataset.code || '').trim();
+                    const val = String(inp.value || '').trim();
+                    if (code) {
+                        if (val) map[code] = val;
+                        else delete map[code];
+                    }
+                });
+            }
+            return map;
+        }
+
+        async function runAnteproyectoValidation(isRevalidation = false) {
+            const lockState = getAnteproyectoDeadlineLockState();
+            if (lockState.blocked) {
+                applyAnteproyectoDeadlineLockUI();
+                showToast(lockState.reason, 'warning');
+                return;
+            }
+            const file = store.studentData.anteproyectoFile;
+            if (!file && !store.studentData.anteproyectoBase64) {
+                showToast('Selecciona primero tu archivo de anteproyecto (.docx).', 'warning');
+                return;
+            }
+
+            const btnPrimary = document.getElementById('btn-validate-anteproyecto');
+            const btnReval = document.getElementById('btn-revalidate-anteproyecto');
+            if (btnPrimary) { btnPrimary.disabled = true; btnPrimary.textContent = 'Analizando documento...'; }
+            if (btnReval) { btnReval.disabled = true; btnReval.textContent = 'Revalidando...'; }
+
+            try {
+                if (!store.studentData.anteproyectoBase64 && file) {
+                    store.studentData.anteproyectoBase64 = await fileToBase64(file);
+                }
+
+                const justifications = collectAnteproyectoJustifications(isRevalidation);
+                const attempt = store.studentData.currentAttempt || {};
+                const prefill = store.studentData.prefillProfile || {};
+                const periodoStr = store.studentData.activePeriod?.CicloAnio || '';
+
+                const res = await apiPost({
+                    action: 'validateAnteproyectoDoc',
+                    periodo: periodoStr,
+                    justifications,
+                    student: {
+                        StudentID: attempt.StudentID || '',
+                        Cedula: attempt.Cedula || prefill.Cedula || '',
+                        Nombre: attempt.Nombre || prefill.Nombre || '',
+                        NombreProyecto: attempt.NombreProyecto || '',
+                        NombreEmpresa: attempt.NombreEmpresa || ''
+                    },
+                    document: {
+                        fileName: file ? file.name : 'anteproyecto.docx',
+                        base64Data: store.studentData.anteproyectoBase64
+                    }
+                });
+
+                if (res.status === 'ok' && res.evaluation) {
+                    store.studentData.anteproyectoValidacionId = res.validacionId || '';
+                    store.studentData.anteproyectoEvaluation = res.evaluation;
+                    renderAnteproyectoFeedback(res.evaluation, res.fechaEvaluacion);
+                    await loadAnteproyectoHistory(true);
+
+                    if (res.evaluation.aprobado_final) {
+                        showToast('¡Anteproyecto aprobado! Ya puedes enviarlo definitivamente a la Comisión.', 'success');
+                    } else {
+                        showToast('Revisión completada. Revisa las observaciones o justifica requerimientos.', 'warning');
+                    }
+                } else {
+                    showToast(res.message || 'No se pudo validar el anteproyecto.', 'error');
+                }
+            } catch (err) {
+                showToast('Error al evaluar el anteproyecto: ' + err.message, 'error');
+            } finally {
+                if (btnPrimary) { btnPrimary.disabled = false; btnPrimary.textContent = 'Validar Anteproyecto'; }
+                if (btnReval) { btnReval.disabled = false; btnReval.textContent = 'Revalidar con justificaciones'; }
+            }
+        }
+
+        function renderAnteproyectoFeedback(ev, fechaIso) {
+            const board = document.getElementById('ant-feedback-board');
+            if (!board || !ev) return;
+            board.classList.remove('hidden');
+
+            const isApproved = Boolean(ev.aprobado_final);
+            const banner = document.getElementById('ant-verdict-banner');
+            const pill = document.getElementById('ant-verdict-pill');
+            const title = document.getElementById('ant-verdict-title');
+            const subtitle = document.getElementById('ant-verdict-subtitle');
+            const ts = document.getElementById('ant-verdict-timestamp');
+            const btnFinalize = document.getElementById('btn-finalize-anteproyecto');
+            const finalizeHint = document.getElementById('ant-finalize-hint');
+
+            if (ts) ts.textContent = fechaIso ? `Evaluado: ${formatShortEvidenceDate(fechaIso)}` : '';
+
+            if (isApproved) {
+                banner.className = 'p-5 rounded-2xl border-2 border-emerald-400 bg-emerald-50/70 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm';
+                pill.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-emerald-600 text-white';
+                pill.textContent = 'Aprobado';
+                title.textContent = '¡Tu anteproyecto cumple con todos los criterios!';
+                subtitle.textContent = 'Puedes proceder con la subida definitiva a Google Drive para revisión de la Comisión de Práctica Profesional.';
+                if (btnFinalize) btnFinalize.disabled = !Boolean(store.studentData.anteproyectoBase64);
+                if (finalizeHint) finalizeHint.textContent = store.studentData.anteproyectoBase64
+                    ? 'Listo para entregar en la carpeta oficial de Anteproyectos.'
+                    : 'Selecciona nuevamente el archivo .docx aprobado para completar la subida.';
+            } else {
+                banner.className = 'p-5 rounded-2xl border-2 border-amber-400 bg-amber-50/70 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm';
+                pill.className = 'px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-[#dc4405] text-white';
+                pill.textContent = 'Requiere correcciones';
+                title.textContent = 'Se encontraron observaciones que debes atender antes de entregar';
+                subtitle.textContent = 'Corrige tu documento Word o agrega justificaciones técnicas en la tabla de requerimientos y pulsa "Revalidar con justificaciones".';
+                if (btnFinalize) btnFinalize.disabled = true;
+                if (finalizeHint) finalizeHint.textContent = 'Se habilitará automáticamente cuando todos los criterios estén aprobados.';
+            }
+
+            // KPIs de horas y porcentaje
+            const totalH = Number(ev.totalHoras || 0);
+            const devH = Number(ev.horasDesarrollo || 0);
+            const noDevH = Number(ev.horasNoDesarrollo || Math.max(0, totalH - devH));
+            const pctDev = Number(ev.porcentajeDesarrollo || 0);
+
+            document.getElementById('ant-kpi-total-horas').textContent = `${totalH} h`;
+            const horasRuleEl = document.getElementById('ant-kpi-horas-rule');
+            if (ev.cumpleRangoHoras) {
+                horasRuleEl.className = 'text-xs font-bold text-emerald-700 mt-0.5';
+                horasRuleEl.textContent = '✓ Cumple rango (312 <= h < 330)';
+            } else {
+                horasRuleEl.className = 'text-xs font-bold text-[#dc4405] mt-0.5';
+                horasRuleEl.textContent = '✗ Fuera de rango (312 <= h < 330)';
+            }
+
+            document.getElementById('ant-kpi-pct-dev').textContent = `${pctDev.toFixed(1)}%`;
+            const devRuleEl = document.getElementById('ant-kpi-dev-rule');
+            if (ev.cumplePorcentajeDev) {
+                devRuleEl.className = 'text-xs font-bold text-emerald-700 mt-0.5';
+                devRuleEl.textContent = '✓ Cumple mínimo (>= 80% Desarrollo)';
+            } else {
+                devRuleEl.className = 'text-xs font-bold text-[#dc4405] mt-0.5';
+                devRuleEl.textContent = '✗ Debe ser >= 80% Desarrollo';
+            }
+
+            document.getElementById('ant-kpi-horas-dev').textContent = `${devH} h`;
+            document.getElementById('ant-kpi-horas-nodev').textContent = `${noDevH} h`;
+
+            // 1. Formato y estructura vs machote
+            const fmt = ev.formato_estructura || { cumple: false, hallazgos: [] };
+            const badgeFmt = document.getElementById('ant-badge-formato');
+            const listFmt = document.getElementById('ant-list-formato');
+            badgeFmt.className = fmt.cumple
+                ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800'
+                : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-[#dc4405]';
+            badgeFmt.textContent = fmt.cumple ? 'Cumple' : 'Con hallazgos';
+
+            if (!fmt.hallazgos || fmt.hallazgos.length === 0) {
+                listFmt.innerHTML = '<p class="text-emerald-700 font-semibold">✓ Portada, índices, encabezados, tablas e ilustraciones cumplen con el machote oficial.</p>';
+            } else {
+                listFmt.innerHTML = `<ul class="list-disc pl-4 space-y-1.5 text-slate-700">${fmt.hallazgos.map(h => `<li>${escapeHTML(h)}</li>`).join('')}</ul>`;
+            }
+
+            // 2. Ortografía y gramática
+            const orto = Array.isArray(ev.ortografia_gramatica) ? ev.ortografia_gramatica : [];
+            const badgeOrto = document.getElementById('ant-badge-ortografia');
+            const listOrto = document.getElementById('ant-list-ortografia');
+            badgeOrto.className = orto.length === 0
+                ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800'
+                : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-[#dc4405]';
+            badgeOrto.textContent = orto.length === 0 ? 'Sin errores' : `${orto.length} hallazgo(s)`;
+
+            if (orto.length === 0) {
+                listOrto.innerHTML = '<p class="text-emerald-700 font-semibold">✓ No se detectaron errores ortográficos ni gramaticales relevantes.</p>';
+            } else {
+                listOrto.innerHTML = orto.map(item => `
+                    <div class="p-2.5 rounded-xl bg-red-50/70 border border-red-200 space-y-1">
+                        <p class="font-bold text-[#00205b]">${escapeHTML(item.seccion || 'Documento')}</p>
+                        <p class="text-slate-600 italic">"${escapeHTML(item.fragmento || '')}"</p>
+                        <p class="text-[#dc4405] font-semibold">${escapeHTML(item.problema || '')}</p>
+                        <p class="text-emerald-800"><strong>Sugerencia:</strong> ${escapeHTML(item.sugerencia || '')}</p>
+                    </div>
+                `).join('');
+            }
+
+            // 3. Narrativa por sección
+            const narr = ev.narrativa || { cumple: false, observaciones_por_seccion: [] };
+            const badgeNarr = document.getElementById('ant-badge-narrativa');
+            const listNarr = document.getElementById('ant-list-narrativa');
+            badgeNarr.className = narr.cumple
+                ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800'
+                : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+            badgeNarr.textContent = narr.cumple ? 'Adecuada' : 'Revisar narrativa';
+
+            const obsList = Array.isArray(narr.observaciones_por_seccion) ? narr.observaciones_por_seccion : [];
+            if (obsList.length === 0) {
+                listNarr.innerHTML = '<p class="text-emerald-700 font-semibold">✓ La estructura narrativa es clara y sigue el enfoque esperado.</p>';
+            } else {
+                listNarr.innerHTML = obsList.map(o => `
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-[#d1cfcf] space-y-1">
+                        <p class="font-bold text-[#00205b]">${escapeHTML(o.seccion || 'Sección')}</p>
+                        <p class="text-slate-700 leading-relaxed">${escapeHTML(o.comentario || '')}</p>
+                    </div>
+                `).join('');
+            }
+
+            // 4. Tabla de requerimientos, horas y categorías
+            const reqs = Array.isArray(ev.requerimientos_evaluacion) ? ev.requerimientos_evaluacion : [];
+            const reqTbody = document.getElementById('ant-requirements-tbody');
+            if (reqs.length === 0) {
+                reqTbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-slate-400">No se detectaron requerimientos en la tabla del documento.</td></tr>';
+            } else {
+                reqTbody.innerHTML = reqs.map(r => {
+                    const isDev = r.categoria === 'Desarrollo';
+                    const catBadge = isDev
+                        ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Desarrollo</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">No Desarrollo</span>';
+
+                    const tareasHtml = (Array.isArray(r.tareas) && r.tareas.length > 0)
+                        ? `<ul class="list-disc pl-4 mt-1 text-[11px] text-slate-600 space-y-0.5">${r.tareas.map(t => `<li>${escapeHTML(t)}</li>`).join('')}</ul>`
+                        : '';
+
+                    let justifStatusHtml = '';
+                    if (r.justificacion_estudiante) {
+                        if (r.justificacion_valida === true) {
+                            justifStatusHtml = '<p class="text-[11px] font-bold text-emerald-700 mt-1">✓ Justificación aceptada</p>';
+                        } else if (r.justificacion_valida === false) {
+                            justifStatusHtml = '<p class="text-[11px] font-bold text-[#dc4405] mt-1">✗ Justificación rechazada</p>';
+                        }
+                    }
+
+                    return `
+                        <tr class="hover:bg-slate-50 align-top">
+                            <td class="py-3 px-4 font-mono font-bold text-[#00205b] whitespace-nowrap">${escapeHTML(r.codigo || '-')}</td>
+                            <td class="py-3 px-4">
+                                <p class="font-bold text-slate-800">${escapeHTML(r.nombre || '-')}</p>
+                                ${tareasHtml}
+                            </td>
+                            <td class="py-3 px-4 text-center font-extrabold text-[#00205b] whitespace-nowrap">${Number(r.horas_calculadas || 0)} h</td>
+                            <td class="py-3 px-4 text-center whitespace-nowrap">${catBadge}</td>
+                            <td class="py-3 px-4 text-[11px] text-slate-600 max-w-xs">${escapeHTML(r.motivo_clasificacion || '')}</td>
+                            <td class="py-3 px-4">
+                                <input type="text"
+                                    data-code="${escapeHTML(r.codigo || r.nombre || '')}"
+                                    value="${escapeHTML(r.justificacion_estudiante || '')}"
+                                    placeholder="Opcional: justificar por qué es Desarrollo..."
+                                    class="ant-req-justif-input w-full p-2 bg-slate-50 border border-[#d1cfcf] rounded-lg text-xs focus:border-[#00205b] outline-none">
+                                ${justifStatusHtml}
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        async function finalizeAnteproyectoSubmit() {
+            const ev = store.studentData.anteproyectoEvaluation;
+            const base64Data = store.studentData.anteproyectoBase64;
+            const file = store.studentData.anteproyectoFile;
+
+            if (!ev || !ev.aprobado_final) {
+                showToast('El anteproyecto aún requiere correcciones antes de enviarse.', 'warning');
+                return;
+            }
+            if (!base64Data) {
+                showToast('Vuelve a seleccionar el archivo .docx aprobado para subirlo.', 'warning');
+                return;
+            }
+
+            const attempt = store.studentData.currentAttempt || {};
+            const prefill = store.studentData.prefillProfile || {};
+            const regName = (document.getElementById('self-nombre')?.value.trim() || attempt.Nombre || prefill.Nombre || 'Estudiante').trim();
+            const targetDriveName = `Anteproyecto - ${regName}.docx`;
+
+            openConfirm(
+                'Confirmar Entrega Definitiva de Anteproyecto',
+                `Se guardará tu archivo aprobado en Google Drive con el nombre oficial "${targetDriveName}" y quedará registrado para revisión de la Comisión de Práctica Profesional. ¿Deseas continuar?`,
+                async () => {
+                    const btn = document.getElementById('btn-finalize-anteproyecto');
+                    if (btn) { btn.disabled = true; btn.textContent = 'Subiendo a Drive...'; }
+                    try {
+                        const periodoStr = store.studentData.activePeriod?.CicloAnio || '';
+
+                        const res = await apiPost({
+                            action: 'finalizeAnteproyectoUpload',
+                            validacionId: store.studentData.anteproyectoValidacionId,
+                            periodo: periodoStr,
+                            evaluation: ev,
+                            student: {
+                                StudentID: attempt.StudentID || '',
+                                Cedula: document.getElementById('self-cedula')?.value.trim() || attempt.Cedula || prefill.Cedula || '',
+                                Nombre: regName
+                            },
+                            document: {
+                                fileName: file ? file.name : 'anteproyecto.docx',
+                                base64Data
+                            }
+                        });
+
+                        if (res.status === 'ok') {
+                            showToast(res.message || 'Anteproyecto enviado a la Comisión de Práctica Profesional.', 'success');
+                            await loadAnteproyectoHistory(true);
+                        } else {
+                            showToast(res.message || 'No se pudo completar la entrega definitiva.', 'error');
+                        }
+                    } finally {
+                        if (btn) { btn.disabled = false; btn.textContent = 'Enviar Anteproyecto Definitivo a Comisión'; }
+                    }
+                }
+            );
+        }
+
+        async function loadAnteproyectoHistory(silent = false) {
+            try {
+                const attempt = store.studentData.currentAttempt || {};
+                const prefill = store.studentData.prefillProfile || {};
+                const periodoStr = store.studentData.activePeriod?.CicloAnio || '';
+
+                const res = await apiGet({
+                    action: 'getAnteproyectoHistory',
+                    studentEmail: adminSession.email,
+                    studentId: attempt.StudentID || '',
+                    cedula: attempt.Cedula || prefill.Cedula || '',
+                    periodo: periodoStr
+                });
+
+                if (res.status === 'ok') {
+                    store.studentData.anteproyectoHistory = res.history || [];
+                    renderAnteproyectoHistoryTable();
+                    if (!silent) showToast('Historial de anteproyecto actualizado.', 'success');
+                }
+            } catch (e) {
+                if (!silent) showToast('No se pudo cargar el historial de anteproyecto.', 'error');
+            }
+        }
+
+        function renderAnteproyectoHistoryTable() {
+            const list = store.studentData.anteproyectoHistory || [];
+            const badge = document.getElementById('ant-history-count-badge');
+            const tbody = document.getElementById('ant-history-tbody');
+            if (badge) badge.textContent = `${list.length} registro${list.length === 1 ? '' : 's'}`;
+            if (!tbody) return;
+
+            if (list.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">Sin validaciones registradas todavía.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = list.map((row, idx) => {
+                const isOk = String(row.DictamenFinal || '').toLowerCase() === 'aprobado';
+                const dictamenBadge = isOk
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Aprobado</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Requiere correcciones</span>';
+
+                const isSent = String(row.EstadoEntrega || '').toLowerCase().indexOf('enviado') !== -1;
+                const estadoBadge = isSent
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#00205b] text-white">Enviado a Comisión</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">Borrador evaluado</span>';
+
+                const driveLink = row.DriveUrl
+                    ? `<a href="${escapeHTML(row.DriveUrl)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-[#85b5d0]/25 hover:bg-[#85b5d0]/40 text-[#00205b] font-bold">Drive ↗</a>`
+                    : '';
+
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-4 whitespace-nowrap text-slate-600">${escapeHTML(formatShortEvidenceDate(row.FechaEvaluacion))}</td>
+                        <td class="py-2.5 px-4 font-bold text-[#00205b]">${escapeHTML(row.NombreArchivo || '-')}</td>
+                        <td class="py-2.5 px-4 text-center font-bold">${Number(row.TotalHoras || 0)} h</td>
+                        <td class="py-2.5 px-4 text-center font-bold">${Number(row.PorcentajeDesarrollo || 0).toFixed(1)}%</td>
+                        <td class="py-2.5 px-4 text-center">${dictamenBadge}</td>
+                        <td class="py-2.5 px-4 text-center">${estadoBadge}</td>
+                        <td class="py-2.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+                            <button type="button" onclick="inspectAnteproyectoHistoryRow(${idx})" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-[#00205b] font-bold">Ver detalle</button>
+                            ${driveLink}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function inspectAnteproyectoHistoryRow(index) {
+            const row = (store.studentData.anteproyectoHistory || [])[index];
+            if (!row || !row.ResumenDictamenJSON) {
+                showToast('No hay detalle estructurado disponible para este registro.', 'info');
+                return;
+            }
+            try {
+                const parsed = typeof row.ResumenDictamenJSON === 'string'
+                    ? JSON.parse(row.ResumenDictamenJSON)
+                    : row.ResumenDictamenJSON;
+                store.studentData.anteproyectoValidacionId = row.ValidacionID || '';
+                store.studentData.anteproyectoEvaluation = parsed;
+                renderAnteproyectoFeedback(parsed, row.FechaEvaluacion);
+                document.getElementById('ant-feedback-board')?.scrollIntoView({ behavior: 'smooth' });
+            } catch (e) {
+                showToast('No se pudo reconstruir el dictamen almacenado.', 'error');
+            }
+        }
+
         // =====================================================================
         // LÓGICA DEL PANEL ADMINISTRATIVO
         // =====================================================================
+        const ADMIN_SIDEBAR_KEY = 'utn_practica_sidebar_collapsed_v1';
+        let isAdminSidebarCollapsed = false;
+
+        function initAdminSidebarState() {
+            try {
+                isAdminSidebarCollapsed = localStorage.getItem(ADMIN_SIDEBAR_KEY) === 'true';
+            } catch (e) {
+                isAdminSidebarCollapsed = false;
+            }
+            applyDesktopAdminSidebarState();
+        }
+
+        function applyDesktopAdminSidebarState() {
+            const sidebar = document.getElementById('admin-sidebar');
+            const icon = document.getElementById('icon-collapse-sidebar');
+            if (!sidebar) return;
+            const labels = sidebar.querySelectorAll('.sidebar-label');
+
+            if (isAdminSidebarCollapsed) {
+                sidebar.classList.remove('lg:w-64');
+                sidebar.classList.add('lg:w-20');
+                labels.forEach(el => el.classList.add('lg:hidden'));
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            } else {
+                sidebar.classList.remove('lg:w-20');
+                sidebar.classList.add('lg:w-64');
+                labels.forEach(el => el.classList.remove('lg:hidden'));
+                if (icon) icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function toggleDesktopAdminSidebar() {
+            isAdminSidebarCollapsed = !isAdminSidebarCollapsed;
+            try {
+                localStorage.setItem(ADMIN_SIDEBAR_KEY, String(isAdminSidebarCollapsed));
+            } catch (e) {}
+            applyDesktopAdminSidebarState();
+        }
+
+        function openMobileAdminSidebar() {
+            const sidebar = document.getElementById('admin-sidebar');
+            const backdrop = document.getElementById('admin-sidebar-backdrop');
+            if (sidebar) sidebar.classList.remove('-translate-x-full');
+            if (backdrop) backdrop.classList.remove('hidden');
+        }
+
+        function closeMobileAdminSidebar() {
+            const sidebar = document.getElementById('admin-sidebar');
+            const backdrop = document.getElementById('admin-sidebar-backdrop');
+            if (sidebar) sidebar.classList.add('-translate-x-full');
+            if (backdrop) backdrop.classList.add('hidden');
+        }
+
         function switchAdminTab(tab) {
-            ['docs', 'practica', 'aval', 'empresas', 'reportes'].forEach(t => {
+            const sectionTitles = {
+                docs: 'Documentos Oficiales',
+                practica: 'Datos Práctica y Estudiantes',
+                validacion_ant: 'Validación Anteproyecto',
+                aval: 'Cartas de Aval',
+                empresas: 'Base Datos Empresas',
+                reportes: 'Reportes e Historial'
+            };
+            const titleEl = document.getElementById('admin-current-section-title');
+            if (titleEl && sectionTitles[tab]) {
+                titleEl.textContent = sectionTitles[tab];
+            }
+
+            ['docs', 'practica', 'validacion_ant', 'aval', 'empresas', 'reportes'].forEach(t => {
                 const sec = document.getElementById(`sec-${t}`);
                 const nav = document.getElementById(`nav-${t}`);
                 if (!sec || !nav) return;
                 if (t === tab) {
                     sec.classList.remove('hidden');
-                    nav.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-[#dc4405] text-white shadow-sm whitespace-nowrap transition';
+                    nav.className = 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#dc4405] text-white shadow-sm transition group';
                 } else {
                     sec.classList.add('hidden');
-                    nav.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white whitespace-nowrap transition';
+                    nav.className = 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-[#85b5d0] hover:text-white hover:bg-white/10 transition group';
                 }
             });
-            if (tab === 'aval') {
+
+            closeMobileAdminSidebar();
+
+            if (tab === 'validacion_ant') {
+                populateAdminAnteproyectoFilters();
+                renderAdminAnteproyectoTable();
+            } else if (tab === 'aval') {
                 populateAvalStudentDropdown();
                 renderAvalLetterPreview();
             } else if (tab === 'empresas') {
@@ -2824,8 +4000,11 @@
                 store.students = (data.students || []).map(normalizeStudentRecord);
                 store.companies = (data.companies || []).map(normalizeCompanyRecord);
                 store.emailLogs = (data.emailLogs || []).map(normalizeEmailLogRecord).filter(Boolean);
+                store.anteproyectoLogs = data.anteproyectoLogs || [];
 
                 renderDocsTable();
+                populateAdminAnteproyectoFilters();
+                renderAdminAnteproyectoTable();
                 renderSavedPeriodsDropdown();
                 renderActiveProcessStudentsTable();
                 renderAdminStudentsTable();
@@ -2936,10 +4115,11 @@
 
             tbody.innerHTML = store.documents.map(doc => {
                 const isVisible = String(doc.VisibleEstudiantes || 'Sí').trim().toLowerCase() !== 'no';
+                const categoriaTexto = String(doc.Categoria || doc['Categoría'] || doc.categoria || 'Sin categoría').trim();
                 return `
                     <tr class="hover:bg-slate-50">
                         <td class="py-3 px-4 font-bold text-[#00205b]">${escapeHTML(doc.Titulo)}</td>
-                        <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#85b5d0]/25 text-[#00205b]">${escapeHTML(doc.Categoria)}</span></td>
+                        <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#85b5d0]/25 text-[#00205b]">${escapeHTML(categoriaTexto)}</span></td>
                         <td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${escapeHTML(doc.Descripcion || 'Sin descripción')}</td>
                         <td class="py-3 px-4 text-center">
                             <label class="inline-flex items-center gap-1.5 cursor-pointer select-none px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-[#85b5d0]/20 transition">
@@ -2989,6 +4169,8 @@
             document.getElementById('cfg-fin-practica').value = formatDateInput(p.FechaFinPractica);
             document.getElementById('cfg-fin-anteproyecto').value = formatDateInput(p.FechaFinAnteproyecto);
             document.getElementById('cfg-allow-late').checked = String(p.PermitirEntregasTardias).toLowerCase() === 'sí' || String(p.PermitirEntregasTardias).toLowerCase() === 'si';
+            const finalRaw = String(p.PermitirProyectoFinal || '').trim().toLowerCase();
+            document.getElementById('cfg-allow-final-project').checked = finalRaw.startsWith('s') || finalRaw === 'true' || finalRaw === '1';
             document.getElementById('cfg-reingreso-desde').value = formatDateInput(p.ReingresoDesde);
             document.getElementById('cfg-reingreso-hasta').value = formatDateInput(p.ReingresoHasta);
             document.getElementById('cfg-graduacion-desde').value = formatDateInput(p.GraduacionDesde);
@@ -3029,6 +4211,7 @@
                         FechaFinPractica: document.getElementById('cfg-fin-practica').value,
                         FechaFinAnteproyecto: document.getElementById('cfg-fin-anteproyecto').value,
                         PermitirEntregasTardias: document.getElementById('cfg-allow-late').checked,
+                        PermitirProyectoFinal: document.getElementById('cfg-allow-final-project').checked,
                         ReingresoDesde: document.getElementById('cfg-reingreso-desde').value,
                         ReingresoHasta: document.getElementById('cfg-reingreso-hasta').value,
                         GraduacionDesde: document.getElementById('cfg-graduacion-desde').value,
@@ -4711,11 +5894,22 @@
                 const latest = group.records[0].st;
                 const estadoNorm = normalizeKey(latest.EstadoPractica || '');
                 if (estadoNorm === 'reprobado' || estadoNorm === 'desercion') {
-                    const resolvedEmail = String(latest.CorreoInstitucional || latest.CorreoPersonal || group.bestEmail || '').trim();
+                    const targetEmails = [];
+                    const pushMail = (m) => {
+                        const clean = String(m || '').trim().toLowerCase();
+                        if (clean && clean.includes('@') && !targetEmails.includes(clean)) {
+                            targetEmails.push(clean);
+                        }
+                    };
+                    pushMail(latest.CorreoInstitucional);
+                    pushMail(latest.CorreoPersonal);
+                    if (targetEmails.length === 0) pushMail(group.bestEmail);
+
                     eligible.push({
                         ...latest,
                         EstadoPractica: estadoNorm === 'desercion' ? 'Deserción' : 'Reprobado',
-                        ResolvedEmail: resolvedEmail
+                        TargetEmails: targetEmails,
+                        ResolvedEmail: targetEmails[0] || ''
                     });
                 }
             });
@@ -4727,9 +5921,9 @@
             const tbody = document.getElementById('reopen-eligible-tbody');
             const subtitle = document.getElementById('eligible-list-subtitle');
             if (!tbody) return;
-            const withEmailCount = eligible.filter(s => s.ResolvedEmail && s.ResolvedEmail.includes('@')).length;
+            const totalMailAddresses = eligible.reduce((acc, s) => acc + ((s.TargetEmails && s.TargetEmails.length) || 0), 0);
             if (subtitle) {
-                subtitle.textContent = `${eligible.length} persona${eligible.length === 1 ? '' : 's'} (${withEmailCount} con correo)`;
+                subtitle.textContent = `${eligible.length} persona${eligible.length === 1 ? '' : 's'} (${totalMailAddresses} correo${totalMailAddresses === 1 ? '' : 's'})`;
             }
 
             if (eligible.length === 0) {
@@ -4738,8 +5932,11 @@
             }
 
             tbody.innerHTML = eligible.map(st => {
-                const emailNote = st.ResolvedEmail
-                    ? `<span class="text-[11px] text-slate-500 block font-normal">${escapeHTML(st.ResolvedEmail)}</span>`
+                const mails = Array.isArray(st.TargetEmails) && st.TargetEmails.length > 0
+                    ? st.TargetEmails
+                    : (st.ResolvedEmail ? [st.ResolvedEmail] : []);
+                const emailNote = mails.length > 0
+                    ? `<span class="text-[11px] text-slate-500 block font-normal">${escapeHTML(mails.join(' · '))}</span>`
                     : `<span class="text-[11px] text-amber-700 block font-semibold">⚠ Sin correo registrado</span>`;
                 return `
                     <tr class="hover:bg-slate-50">
@@ -4761,18 +5958,23 @@
 
         function sendReopeningNotification() {
             const eligible = getEligibleReopeningStudents();
-            const sendable = eligible.filter(s => s.ResolvedEmail && s.ResolvedEmail.includes('@'));
+            const sendable = eligible.filter(s => (Array.isArray(s.TargetEmails) && s.TargetEmails.length > 0) || (s.ResolvedEmail && s.ResolvedEmail.includes('@')));
             if (sendable.length === 0) {
                 showToast('No hay estudiantes elegibles con correo electrónico registrado para enviar.', 'warning');
                 return;
             }
+
+            const totalEmailsToSend = sendable.reduce((sum, s) => {
+                const count = (Array.isArray(s.TargetEmails) && s.TargetEmails.length > 0) ? s.TargetEmails.length : 1;
+                return sum + count;
+            }, 0);
 
             const subject = document.getElementById('email-reopen-subject').value.trim();
             const message = document.getElementById('email-reopen-body').value.trim();
 
             openConfirm(
                 'Confirmar Envío Masivo de Correo',
-                `Se enviará un correo electrónico a ${sendable.length} estudiante(s) con correo cuyo último periodo registrado está en estado Reprobado o Deserción notificándoles la apertura del próximo periodo. ¿Deseas continuar?`,
+                `Se enviarán ${totalEmailsToSend} correo(s) (correo institucional y/o personal registrado) a ${sendable.length} estudiante(s) elegible(s) cuyo último periodo está en estado Reprobado o Deserción. ¿Deseas continuar?`,
                 async () => {
                     const btn = document.getElementById('btn-send-reopen');
                     btn.disabled = true;
@@ -4797,6 +5999,177 @@
                 }
             );
         }
+
+        function populateAdminAnteproyectoFilters() {
+            const sel = document.getElementById('filter-ant-period');
+            if (!sel) return;
+            const current = sel.value;
+            const periodsSet = new Set();
+            (store.periods || []).forEach(p => { if (p.CicloAnio) periodsSet.add(String(p.CicloAnio)); });
+            (store.anteproyectoLogs || []).forEach(l => { if (l.Periodo) periodsSet.add(String(l.Periodo)); });
+            const opts = Array.from(periodsSet).sort().reverse();
+            sel.innerHTML = '<option value="">Todos los periodos</option>' +
+                opts.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
+            if (current && opts.includes(current)) sel.value = current;
+        }
+
+        function computeAnteproyectoTrafficLight(row) {
+            const totalH = Number(row.TotalHoras || 0);
+            const pctDev = Number(row.PorcentajeDesarrollo || 0);
+            const dictamen = String(row.DictamenFinal || '').toLowerCase();
+            const cumpleHoras = totalH >= 312 && totalH < 330;
+
+            if (dictamen === 'aprobado' && cumpleHoras && pctDev >= 80) {
+                return {
+                    level: 'verde',
+                    badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-300',
+                    dot: '🟢',
+                    label: 'Óptimo'
+                };
+            }
+            if (pctDev < 60 || totalH === 0 || totalH > 350) {
+                return {
+                    level: 'rojo',
+                    badgeClass: 'bg-red-100 text-red-800 border border-red-300',
+                    dot: '🔴',
+                    label: 'Crítico'
+                };
+            }
+            return {
+                level: 'amarillo',
+                badgeClass: 'bg-amber-100 text-amber-800 border border-amber-300',
+                dot: '🟡',
+                label: 'En progreso'
+            };
+        }
+
+        function resolveStudentNameForAnteproyectoRow(r) {
+            const directName = String(r.Nombre || r.NombreEstudiante || r['Nombre completo'] || '').trim();
+            if (directName) return directName;
+            const rStuId = String(r.StudentID || '').trim();
+            const rCed = String(r.Cedula || '').trim();
+            const rEmail = String(r.CorreoInstitucional || '').trim().toLowerCase();
+            const found = (store.students || []).find(st =>
+                (rStuId && String(st.StudentID || '').trim() === rStuId) ||
+                (rCed && String(st.Cedula || '').trim() === rCed) ||
+                (rEmail && String(st.CorreoInstitucional || '').trim().toLowerCase() === rEmail)
+            );
+            return found ? String(found.Nombre || '').trim() : '-';
+        }
+
+        function renderAdminAnteproyectoTable() {
+            const logs = store.anteproyectoLogs || [];
+            const tbody = document.getElementById('admin-ant-tbody');
+            if (!tbody) return;
+
+            const groupedMap = new Map();
+            logs.forEach(item => {
+                const resolvedName = resolveStudentNameForAnteproyectoRow(item);
+                const key = `${String(item.CorreoInstitucional || item.Cedula || resolvedName || '').toLowerCase()}|${String(item.Periodo || '')}`;
+                const prev = groupedMap.get(key);
+                if (!prev) {
+                    groupedMap.set(key, { latest: item, attempts: [item] });
+                } else {
+                    prev.attempts.push(item);
+                    if (String(item.FechaEvaluacion || '') >= String(prev.latest.FechaEvaluacion || '')) {
+                        prev.latest = item;
+                    }
+                }
+            });
+
+            const search = (document.getElementById('filter-ant-search')?.value || '').trim().toLowerCase();
+            const periodFilter = document.getElementById('filter-ant-period')?.value || '';
+            const semFilter = document.getElementById('filter-ant-semaforo')?.value || '';
+            const stateFilter = document.getElementById('filter-ant-estado')?.value || '';
+
+            const rows = Array.from(groupedMap.values()).filter(entry => {
+                const r = entry.latest;
+                const sem = computeAnteproyectoTrafficLight(r);
+                const resolvedName = resolveStudentNameForAnteproyectoRow(r);
+                if (periodFilter && String(r.Periodo || '') !== periodFilter) return false;
+                if (semFilter && sem.level !== semFilter) return false;
+                if (stateFilter && String(r.EstadoEntrega || '').indexOf(stateFilter) === -1) return false;
+                if (search) {
+                    const hay = `${resolvedName} ${r.Cedula || ''} ${r.CorreoInstitucional || ''} ${r.NombreArchivo || ''}`.toLowerCase();
+                    if (hay.indexOf(search) === -1) return false;
+                }
+                return true;
+            });
+
+            if (rows.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">No se encontraron registros con los filtros seleccionados.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = rows.map(entry => {
+                const r = entry.latest;
+                const sem = computeAnteproyectoTrafficLight(r);
+                const studentDisplayName = resolveStudentNameForAnteproyectoRow(r);
+                const pctDev = Number(r.PorcentajeDesarrollo || 0);
+                const isApproved = String(r.DictamenFinal || '').toLowerCase() === 'aprobado';
+                const nextDictamen = isApproved ? 'Requiere correcciones' : 'Aprobado';
+                const driveBtn = r.DriveUrl
+                    ? `<a href="${escapeHTML(r.DriveUrl)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-[#85b5d0]/25 hover:bg-[#85b5d0]/40 text-[#00205b] font-bold">Drive ↗</a>`
+                    : '';
+
+                return `
+                    <tr class="hover:bg-slate-50 align-top">
+                        <td class="py-3 px-4 whitespace-nowrap">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${sem.badgeClass}">${sem.dot} ${sem.label}</span>
+                            <span class="block text-[10px] text-slate-500 mt-1">${entry.attempts.length} revisión(es)</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <p class="font-bold text-[#00205b]">${escapeHTML(studentDisplayName)}</p>
+                        </td>
+                        <td class="py-3 px-4">
+                            <p class="font-semibold text-slate-800">${escapeHTML(r.NombreArchivo || '-')}</p>
+                            <p class="text-[10px] text-slate-500">${escapeHTML(formatShortEvidenceDate(r.FechaEvaluacion))}</p>
+                        </td>
+                        <td class="py-3 px-4 text-center font-bold text-slate-700 whitespace-nowrap">
+                            ${Number(r.TotalHoras || 0)} h / <span class="text-emerald-700">${Number(r.HorasDesarrollo || 0)} h</span>
+                        </td>
+                        <td class="py-3 px-4 text-center font-extrabold ${pctDev >= 80 ? 'text-emerald-700' : 'text-[#dc4405]'}">
+                            ${pctDev.toFixed(1)}%
+                        </td>
+                        <td class="py-3 px-4 text-center space-y-1">
+                            <span class="block px-2 py-0.5 rounded-full text-[10px] font-bold ${isApproved ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${escapeHTML(r.DictamenFinal || 'Pendiente')}
+                            </span>
+                            <span class="block text-[10px] text-slate-600 font-semibold">${escapeHTML(r.EstadoEntrega || '-')}</span>
+                        </td>
+                        <td class="py-3 px-4 text-right space-x-1.5 whitespace-nowrap">
+                            ${driveBtn}
+                            <button type="button" onclick="toggleAdminAnteproyectoApproval('${escapeHTML(r.ValidacionID || '')}', '${escapeHTML(nextDictamen)}', '${escapeHTML(studentDisplayName).replace(/'/g, "\'")}')" class="px-2.5 py-1 rounded-lg bg-[#00205b] hover:bg-[#001742] text-white font-bold">
+                                Cambiar Dictamen
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function toggleAdminAnteproyectoApproval(validacionId, nextDictamen, studentName = '') {
+            if (!validacionId) return;
+            const targetLabel = studentName ? ` del estudiante ${studentName}` : '';
+            openConfirm(
+                'Confirmar Cambio de Dictamen',
+                `¿Estás seguro de que deseas cambiar el dictamen${targetLabel} a "${nextDictamen}"?`,
+                async () => {
+                    const res = await apiPost({
+                        action: 'updateAnteproyectoReviewStatus',
+                        validacionId,
+                        dictamenFinal: nextDictamen
+                    });
+                    if (res.status === 'ok') {
+                        showToast(`Dictamen actualizado a "${nextDictamen}".`, 'success');
+                        await refreshAdminData(true);
+                    } else {
+                        showToast(res.message || 'No se pudo actualizar el dictamen.', 'error');
+                    }
+                }
+            );
+        }
+
     </script>
 </body>
 </html>
